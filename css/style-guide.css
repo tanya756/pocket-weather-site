@@ -1,0 +1,86 @@
+/* ===== 設計規範（style guide） ===== */
+.dsboard {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 20px;
+  margin-top: 36px;
+}
+.dc {
+  background: #1c1c1e;
+  color: #fff;
+  border-radius: 28px;
+  padding: 30px;
+  overflow: hidden;
+}
+.dc h3 {
+  margin: 0 0 22px;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  color: #ff9a3d;
+  font-weight: 700;
+}
+.dc.type {
+  grid-column: span 5;
+}
+
+@media (max-width: 900px) {
+  .dsboard {
+    grid-template-columns: 1fr;
+  }
+  .dc.type {
+    grid-column: auto;
+  }
+  .dc {
+    padding: 24px;
+  }
+}
+.flow {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 36px;
+}
+
+#challenge .intro {
+  grid-template-columns: 1fr;
+  justify-items: center;
+  text-align: center;
+}
+#challenge .ov {
+  margin-top: clamp(40px, 5vw, 72px);
+}
+#challenge h2 {
+  font-weight: 400;
+}
+#challenge h2 {
+  margin-bottom: 0;
+}
+#challenge .ov div {
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.6;
+  text-wrap: balance;
+}
+#challenge .ov b {
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+#challenge .principles {
+  margin: 14px 0 0;
+}
+#challenge h2 .big {
+  font-size: 1em;
+  margin: 0;
+  padding: 0 0.04em;
+  letter-spacing: inherit;
+  font-weight: 900;
+  display: inline;
+  background: linear-gradient(transparent 80%, var(--web-sun) 80% 94%, transparent 94%);
+}
+#challenge .intro .lead {
+  margin-left: auto;
+  margin-right: auto;
+}
+#challenge .principles {
+  text-align: center;
+}

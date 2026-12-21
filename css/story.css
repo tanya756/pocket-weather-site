@@ -1,0 +1,356 @@
+/* ===== 固定手機、捲動換說明 ===== */
+.story {
+  height: 300vh;
+  padding: 0;
+  background: var(--web-sky);
+}
+.story-pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 560px;
+  display: flex;
+  align-items: center;
+}
+.story-grid {
+  width: 100%;
+  max-width: var(--web-max);
+  margin: auto;
+  padding: 0 40px;
+  display: grid;
+  grid-template-columns: 1fr auto clamp(110px, 10vw, 150px);
+  gap: 22px clamp(110px, 8vw, 120px);
+  align-items: center;
+}
+.story-text h2 {
+  font-size: clamp(28px, 3.4vw, 52px);
+  white-space: nowrap;
+}
+.story-sub {
+  margin-top: 14px;
+  font-size: 15px;
+}
+.story-steps {
+  list-style: none;
+  margin: 36px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.story-steps button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-left: 5px solid #bbd2e5;
+  border-radius: 3px;
+  padding: 6px 0 6px 16px;
+  color: var(--web-ink-soft);
+}
+.story-steps b {
+  display: block;
+  font-size: 17px;
+}
+.story-steps span {
+  display: block;
+  font-size: 14px;
+  line-height: 1.7;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition:
+    max-height 0.4s,
+    opacity 0.4s;
+}
+.story-steps li.on button {
+  border-color: var(--web-sun);
+  color: var(--web-ink);
+}
+.story-steps li.on span {
+  max-height: 12em;
+  opacity: 1;
+}
+.story-phone {
+  --bz: 8px;
+  --fr: 5px;
+  --ir: 34px;
+  position: relative;
+  height: min(74svh, 640px);
+  aspect-ratio: 390/844;
+}
+.story-phone::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * (var(--bz) + var(--fr)));
+  border-radius: calc(var(--ir) + var(--bz) + var(--fr));
+  background: linear-gradient(135deg, #d4d6da, #8a8d92 22%, #c5c7cc 45%, #6d7075 70%, #b3b6bb);
+  box-shadow:
+    0 28px 60px #152d4640,
+    inset 0 0 0 1px #ffffff55;
+}
+.story-phone::after {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--bz));
+  border-radius: calc(var(--ir) + var(--bz));
+  background: #05070a;
+}
+.story-phone img {
+  z-index: 1;
+}
+.sb {
+  position: absolute;
+  width: 5px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #6d7075, #c5c7cc 55%, #8a8d92);
+}
+.sb.l1,
+.sb.l2,
+.sb.l3 {
+  left: calc(-1 * (var(--bz) + var(--fr)) - 3px);
+}
+.sb.r1 {
+  right: calc(-1 * (var(--bz) + var(--fr)) - 3px);
+  background: linear-gradient(270deg, #6d7075, #c5c7cc 55%, #8a8d92);
+}
+.sb.l1 {
+  top: 15%;
+  height: 3.4%;
+}
+.sb.l2 {
+  top: 21%;
+  height: 6.2%;
+}
+.sb.l3 {
+  top: 29%;
+  height: 6.2%;
+}
+.sb.r1 {
+  top: 25%;
+  height: 10%;
+}
+.sisl {
+  position: absolute;
+  z-index: 2;
+  top: 2.4%;
+  left: 50%;
+  width: 27%;
+  height: 3.5%;
+  transform: translateX(-50%);
+  border-radius: 99px;
+  background: radial-gradient(circle at 80% 50%, #1b2a4a 0 14%, transparent 16%), #000;
+}
+.story-phone img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--ir);
+  opacity: 0;
+  transition: opacity 0.45s;
+}
+.story-phone img.on {
+  opacity: 1;
+}
+.note {
+  position: absolute;
+  left: var(--x);
+  right: -32px;
+  top: var(--y);
+  border-top: 2px dashed var(--web-sun);
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+.note.left {
+  left: -32px;
+  right: calc(100% - var(--x));
+}
+.note i {
+  position: absolute;
+  left: -6px;
+  top: -7px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--web-sun);
+  box-shadow: 0 0 0 5px #ffbc4255;
+}
+.note span {
+  position: absolute;
+  left: calc(100% + 10px);
+  top: -15px;
+  white-space: nowrap;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 28px;
+  color: var(--web-ink);
+  text-decoration: underline var(--web-sun) 3px;
+  text-underline-offset: 6px;
+  text-decoration-skip-ink: none;
+}
+.hl {
+  position: absolute;
+  z-index: 3;
+  box-sizing: border-box;
+  border: 3px solid var(--web-sun);
+  border-radius: 10px;
+  box-shadow: 0 0 0 4px #ffbc4233;
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+.hl.on {
+  opacity: 1;
+}
+.note.left i {
+  left: auto;
+  right: -6px;
+}
+.note.left span {
+  left: auto;
+  right: calc(100% + 10px);
+}
+.note.on {
+  opacity: 1;
+}
+@media (max-width: 900px) {
+  .story-pin {
+    align-items: flex-start;
+  }
+  .story-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px 22px;
+    height: 100%;
+  }
+  .story-grid > div:last-child {
+    display: none;
+  }
+  .story-text {
+    display: contents;
+  }
+  .story-sub {
+    display: none;
+  }
+  .story-text h2 {
+    order: 1;
+    text-align: center;
+    font-size: 30px;
+    white-space: normal;
+    text-wrap: balance;
+  }
+  .story-text h2 br {
+    display: inline;
+  }
+  .story-stage {
+    order: 2;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    justify-content: center;
+  }
+  .story-phone {
+    --bz: 5px;
+    --fr: 3px;
+    --ir: 22px;
+    height: calc(100% - 20px);
+    margin: 10px 0;
+  }
+  .story-steps {
+    order: 3;
+    margin: 0;
+    width: 100%;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+    position: relative;
+    padding-bottom: 74px;
+  }
+  .story-steps button {
+    border-left: 0;
+    border-top: 4px solid #bbd2e5;
+    padding: 8px 0 0;
+    text-align: center;
+  }
+  .story-steps b {
+    font-size: 12.5px;
+  }
+  .story-steps span {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 46px;
+    max-height: none;
+    text-align: center;
+    transition: opacity 0.3s;
+  }
+  .story-steps li.on span {
+    max-height: none;
+  }
+  .note {
+    border: 0;
+  }
+  .note span,
+  .note i {
+    display: none;
+  }
+  .story-steps span {
+    padding: 0 58px;
+  }
+  .story-steps {
+    padding-bottom: 100px;
+  }
+}
+
+/* 區塊名稱改成小標，大標與說明隨步驟更換 */
+.story-eye {
+  margin: 0 0 14px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #0b5cad;
+}
+.story-text h2,
+.story-sub {
+  transition:
+    opacity 0.3s,
+    transform 0.3s;
+}
+.story-text.swap h2,
+.story-text.swap .story-sub {
+  opacity: 0;
+  transform: translateY(8px);
+}
+/* 第 1 步：通知由下方彈出（鎖屏畫面 + 通知區塊疊上去） */
+.story-phone .pop {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  width: 100%;
+  top: 81.75%;
+  height: 14.22%;
+  background: url("../img/screen-lock-notice.png") 0 95.3% / 100% 703.3% no-repeat;
+  opacity: 0;
+  transform: translateY(130%);
+  transition:
+    transform 0.25s,
+    opacity 0.2s;
+}
+.story-phone .pop.on {
+  opacity: 1;
+  transform: none;
+  transition:
+    transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.45s,
+    opacity 0.25s 0.45s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .story-phone .pop.on {
+    transition: none;
+  }
+  .story-text h2,
+  .story-sub {
+    transition: none;
+  }
+}

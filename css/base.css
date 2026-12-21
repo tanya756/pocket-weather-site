@@ -1,1 +1,252 @@
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  font:
+    16px/1.75 "Noto Sans TC",
+    "PingFang TC",
+    sans-serif;
+  color: var(--web-ink);
+  background: var(--web-paper);
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(38px, 5.4vw, 76px);
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+}
+h2 {
+  font-size: clamp(30px, 3.6vw, 52px);
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+}
+h3 {
+  font-size: 26px;
+  line-height: 1.4;
+}
+p {
+  color: var(--web-muted);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button,
+input {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.wrap {
+  max-width: var(--web-wide);
+  margin: auto;
+  padding: 0 var(--web-gutter);
+}
+section {
+  padding: var(--web-section-y) 0;
+}
+.lead {
+  font-size: 19px;
+  max-width: 680px;
+  margin-top: 20px;
+}
+.nav {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding-top: 24px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.nav a {
+  margin-left: 22px;
+}
+.brand {
+  letter-spacing: 0.12em;
+}
+.wx {
+  width: 62px;
+  height: 62px;
+}
+.actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 26px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--web-sun);
+  color: var(--web-ink);
+  padding: 13px 24px;
+  border-radius: 100px;
+  border: 0;
+  font-weight: 700;
+  min-height: 48px;
+}
+.btn.secondary {
+  background: #ffffffb0;
+  border: 0;
+}
+.meta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  padding: 28px 0;
+  border-bottom: 1px solid #d7e3ed;
+  font-size: 14px;
+}
+.meta b {
+  display: block;
+  font-size: 17px;
+}
+.intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 70px;
+  align-items: start;
+}
 
+.principles {
+  margin-top: 30px;
+}
+.principles h3 {
+  font-size: 18px;
+  color: #1d5a99;
+  margin: 0 0 14px;
+}
+
+.chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chips li {
+  padding: 6px 13px;
+  border-radius: 99px;
+  background: var(--web-sky-deep);
+  color: #3d5f7c;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.principles ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+  counter-reset: p;
+}
+.principles li {
+  padding-left: 16px;
+  border-left: 4px solid var(--web-sun);
+}
+.principles b {
+  font-size: 17px;
+}
+.principles li p {
+  margin: 4px 0 0;
+  font-size: 14.5px;
+  line-height: 1.7;
+}
+
+.intro h2 {
+  line-height: 1.15;
+}
+.intro h2 .big {
+  display: inline-block;
+  font-size: 2.7em;
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: -0.06em;
+  margin-top: 0.04em;
+  padding: 0 0.04em;
+  background: linear-gradient(transparent 60%, #ffd569 60% 92%, transparent 92%);
+}
+.modes {
+  background: var(--web-sky);
+}
+.compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  align-items: center;
+  margin-top: 48px;
+}
+
+.flow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 36px;
+}
+.flow article {
+  background: white;
+  border: 1px solid #dae6ef;
+  border-radius: 24px;
+  padding: 28px;
+}
+.flow strong {
+  font-size: 38px;
+  color: #7ea7c9;
+}
+.flow p {
+  margin-top: 12px;
+}
+
+.end {
+  background: radial-gradient(ellipse at 50% 100%, #426c98, var(--web-ink) 70%);
+  color: white;
+  text-align: center;
+  overflow: hidden;
+}
+.end p {
+  color: #d4e6f5;
+  margin: 18px auto;
+  max-width: 680px;
+}
+.next {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-top: 30px;
+}
+.next article {
+  border-top: 1px solid var(--web-line);
+  padding-top: 16px;
+}
+footer {
+  padding: 30px 0;
+  font-size: 13px;
+  color: var(--web-muted);
+  border-top: 1px solid #dce7ef;
+}
+.small {
+  font-size: 13px;
+  margin-top: 16px;
+}
+.ray {
+  stroke-width: 2;
+}

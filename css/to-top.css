@@ -1,0 +1,120 @@
+/* ===== 回到頂部 ===== */
+@media (max-width: 760px) {
+  .rise {
+    --pw: min(300px, 44vw);
+  }
+  .ph.R {
+    margin-top: 14px;
+  }
+  .ph.L {
+    margin-top: 34px;
+  }
+}
+.to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 50;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--web-sun);
+  color: var(--web-ink);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 24px #152d4626;
+  transition:
+    opacity 0.3s,
+    transform 0.3s,
+    visibility 0.3s;
+}
+.to-top svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.to-top.at-top {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+}
+@media (hover: hover) {
+  .to-top:hover {
+    transform: scale(1.1);
+  }
+}
+.to-top:active {
+  transform: none;
+}
+@media (max-width: 760px) {
+  .to-top {
+    right: 12px;
+    bottom: 12px;
+    width: 44px;
+    height: 44px;
+    border-width: 2px;
+  }
+  .to-top svg {
+    width: 20px;
+    height: 20px;
+  }
+  .hero {
+    --card: clamp(132px, 22svh, 164px);
+  }
+  .hero .lead {
+    font-size: 15px;
+    padding: 0 8px;
+  }
+  .hero-copy {
+    padding-bottom: 19svh;
+  }
+  .wrap {
+    padding: 0 var(--web-gutter);
+  }
+  section {
+    padding: var(--web-section-y) 0;
+  }
+  .nav nav a:not(:last-child) {
+    display: none;
+  }
+  .intro,
+  .compare {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .meta {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .flow {
+    grid-template-columns: 1fr;
+  }
+  .next {
+    grid-template-columns: 1fr;
+  }
+  .lead {
+    font-size: 17px;
+  }
+  .nav {
+    font-size: 12px;
+  }
+}
+@media (max-height: 620px) {
+  .hero-screen {
+    min-height: 720px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

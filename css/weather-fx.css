@@ -1,0 +1,130 @@
+/* ===== 天氣特效（寫實）：雲、雨、雷 ===== */
+.clouds {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateX(-14vw);
+  transition:
+    opacity 3.5s ease,
+    transform 5s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 2.5s;
+  filter: brightness(1);
+}
+.cl {
+  opacity: 0;
+  transition: opacity 3.5s;
+  position: absolute;
+  left: -30vw;
+  top: var(--t);
+  width: 160vw;
+  height: var(--h);
+  will-change: transform;
+  animation: cldrift var(--d) linear infinite alternate;
+  animation-direction: var(--r);
+  -webkit-mask-image: radial-gradient(closest-side at 50% 50%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(closest-side at 50% 50%, #000 55%, transparent 100%);
+}
+@keyframes cldrift {
+  from {
+    transform: translateX(-9vw);
+  }
+  to {
+    transform: translateX(9vw);
+  }
+}
+.sky-bg[data-w="1"] .clouds {
+  opacity: 1;
+  transform: none;
+  filter: brightness(1.04);
+}
+.sky-bg[data-w="1"] .cl.puff {
+  opacity: 1;
+}
+.cl.puff {
+  filter: drop-shadow(0 12px 16px #5f88b455);
+}
+.sky-bg[data-w="2"] .cl,
+.sky-bg[data-w="3"] .cl,
+.sky-bg[data-w="4"] .cl {
+  opacity: 1;
+}
+.sky-bg[data-w="2"] .clouds {
+  opacity: 1;
+  transform: none;
+  filter: brightness(0.86) saturate(0.8);
+}
+.sky-bg[data-w="3"] .clouds {
+  opacity: 0.45;
+  transform: none;
+  filter: brightness(0.4) saturate(0.6);
+}
+.sky-bg[data-w="4"] .clouds {
+  opacity: 1;
+  transform: none;
+  filter: brightness(0.62) saturate(0.7) contrast(1.1);
+}
+.fog {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 60%;
+  background: linear-gradient(transparent, #e9f0f7aa 70%, #f4f8fbcc);
+  opacity: 0;
+  transition: opacity 3s;
+}
+.sky-bg[data-w="3"] .fog {
+  opacity: 0.08;
+}
+.sky-bg[data-w="4"] .fog {
+  opacity: 0.8;
+}
+.glass,
+.rain,
+.bolt-cv {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.bolt-cv {
+  opacity: 0;
+}
+.flash {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(
+    55% 60% at var(--fx, 50%) 8%,
+    #f2f7ffee,
+    #cfe0f5aa 45%,
+    transparent 80%
+  );
+}
+.hero[data-w="4"] .lead {
+  color: #14293f;
+}
+.hero[data-w="3"] h1,
+.hero[data-w="3"] .lead,
+.hero[data-w="3"] .nav,
+.hero[data-w="3"] .nav a {
+  color: #f4f7fa;
+}
+.hero h1,
+.hero .lead,
+.hero .nav a {
+  transition: color 1s;
+}
+.hero[data-w="3"] h1,
+.hero[data-w="3"] .lead {
+  text-shadow:
+    0 2px 16px #000000b3,
+    0 0 3px #00000080;
+}
+.hero[data-w="4"] h1,
+.hero[data-w="4"] .lead {
+  text-shadow:
+    0 0 16px #ffffffb0,
+    0 0 4px #ffffff80;
+}

@@ -1,0 +1,43 @@
+/* ===== Web Design Tokens（作品集網頁專用，--web-*；與 App 的 tokens.css 分開管理） ===== */
+:root {
+  /* color */
+  --web-ink: #152d46;
+  --web-muted: #506a82;
+  --web-ink-soft: #5f7d96;
+  --web-paper: #f8fafc;
+  --web-sky: #e5f1fa;
+  --web-sky-deep: #dcecf9;
+  --web-sun: #ffbc42;
+  --web-line: #cbd9e5;
+  --web-white: #fff;
+  --web-neutral-100: #eceef1;
+  --web-neutral-200: #dfe3e8;
+  --web-neutral-400: #9aa1ab;
+  --web-neutral-700: #3a3f47;
+  --web-panel-dark: #1a1b1e;
+  --web-panel-dark-2: #26272b;
+  --web-on-dark: #f4f7fa;
+  --web-on-dark-muted: #a9b2bd;
+  --web-weather-sun: #ffb11f;
+  --web-weather-cloud: #b4cce8;
+  --web-weather-cloud-dark: #8aa6c8;
+  --web-weather-rain: #3a8dde;
+  --web-weather-lightning: #f5b400;
+  /* layout */
+  --web-wide: 1200px;
+  --web-max: var(--web-wide);
+  --web-gutter: clamp(24px, 5vw, 64px);
+  --web-section-y: clamp(64px, 9vw, 128px);
+  --web-gap: clamp(16px, 2.2vw, 32px);
+  /* shape */
+  --web-radius-sm: 12px;
+  --web-radius-card: 20px;
+  --web-radius-pill: 99px;
+  /* type */
+  --web-font-num: "Inter", "Noto Sans TC", sans-serif;
+  --web-h2: clamp(32px, 4vw, 56px);
+  --web-h3: clamp(20px, 2vw, 26px);
+  /* motion */
+  --web-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --web-dur: 0.3s;
+}
