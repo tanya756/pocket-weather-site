@@ -1,0 +1,1200 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>股市天氣 | Stock Weather</title>
+    <meta
+      name="description"
+      content="用天氣取代敏感數字，探索更低調的公共場合看盤體驗。自主設計提案，非官方、未上線；研究對象為口袋台股。"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:title" content="股市天氣 | Stock Weather" />
+    <meta
+      property="og:description"
+      content="用天氣取代敏感數字，探索更低調的公共場合看盤體驗。自主設計提案，非官方、未上線；研究對象為口袋台股。"
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#152d46" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%3E%3Crect%20width=%2264%22%20height=%2264%22%20rx=%2214%22%20fill=%22%23152d46%22/%3E%3Ccircle%20cx=%2241%22%20cy=%2222%22%20r=%2210%22%20fill=%22%23ffbc42%22/%3E%3Cpath%20d=%22M20%2050c-6%200-10-3.6-10-8.4%200-4.6%203.6-8.1%208.4-8.4C20%2028%2024.600%2025%2030%2025c6.100%200%2010.600%204.200%2011.200%209.800C46%2035%2050%2038%2050%2042.600%2050%2047%2046.400%2050%2042%2050z%22%20fill=%22%23b4cce8%22/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&family=Noto+Sans+TC:wght@400..900&display=swap"
+    />
+    <link rel="stylesheet" href="web/css/web-tokens.css" />
+    <link rel="stylesheet" href="web/css/base.css" />
+    <link rel="stylesheet" href="web/css/hero.css" />
+    <link rel="stylesheet" href="web/css/story.css" />
+    <link rel="stylesheet" href="web/css/weather-fx.css" />
+    <link rel="stylesheet" href="web/css/to-top.css" />
+    <link rel="stylesheet" href="web/css/style-guide.css" />
+    <link rel="stylesheet" href="web/css/sections.css" />
+    <link rel="stylesheet" href="web/css/rail.css" />
+  </head>
+  <body>
+    <a class="to-top at-top" href="#top" aria-label="回到頁面頂端"
+      ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15L12 9L18 15" /></svg
+    ></a>
+    <header class="hero" id="top" data-w="3">
+      <div class="sky-bg" aria-hidden="true" data-w="3">
+        <div class="mood mood-0"></div>
+        <div class="mood mood-1"></div>
+        <div class="mood mood-2"></div>
+        <div class="mood mood-3 on"></div>
+        <div class="mood mood-4"></div>
+        <i class="mist"></i><i class="mist"></i><i class="mist"></i><i class="mist"></i>
+        <div class="clouds">
+          <svg class="cl" style="--t: -6svh; --h: 58svh; --d: 150s; --r: normal" aria-hidden="true">
+            <filter
+              id="cf1"
+              x="0"
+              y="0"
+              width="100%"
+              height="100%"
+              color-interpolation-filters="sRGB"
+            >
+              <feTurbulence
+                type="fractalNoise"
+                baseFrequency="0.0016 0.0042"
+                numOctaves="5"
+                seed="7"
+              />
+              <feColorMatrix
+                values="0 -0.42 0 0 0.97  0 -0.40 0 0 0.98  0 -0.30 0 0 1  3.3 0 0 0 -1.3"
+              />
+            </filter>
+            <rect width="100%" height="100%" filter="url(#cf1)" /></svg
+          ><svg
+            class="cl"
+            style="--t: 6svh; --h: 54svh; --d: 110s; --r: reverse"
+            aria-hidden="true"
+          >
+            <filter
+              id="cf2"
+              x="0"
+              y="0"
+              width="100%"
+              height="100%"
+              color-interpolation-filters="sRGB"
+            >
+              <feTurbulence
+                type="fractalNoise"
+                baseFrequency="0.0022 0.0055"
+                numOctaves="5"
+                seed="23"
+              />
+              <feColorMatrix
+                values="0 -0.42 0 0 0.97  0 -0.40 0 0 0.98  0 -0.30 0 0 1  3.3 0 0 0 -1.3"
+              />
+            </filter>
+            <rect width="100%" height="100%" filter="url(#cf2)" /></svg
+          ><svg class="cl" style="--t: 20svh; --h: 46svh; --d: 80s; --r: normal" aria-hidden="true">
+            <filter
+              id="cf3"
+              x="0"
+              y="0"
+              width="100%"
+              height="100%"
+              color-interpolation-filters="sRGB"
+            >
+              <feTurbulence
+                type="fractalNoise"
+                baseFrequency="0.0030 0.0070"
+                numOctaves="4"
+                seed="41"
+              />
+              <feColorMatrix
+                values="0 -0.42 0 0 0.97  0 -0.40 0 0 0.98  0 -0.30 0 0 1  3.3 0 0 0 -1.3"
+              />
+            </filter>
+            <rect width="100%" height="100%" filter="url(#cf3)" /></svg
+          ><svg
+            class="cl dense"
+            style="--t: -10svh; --h: 60svh; --d: 130s; --r: reverse"
+            aria-hidden="true"
+          >
+            <filter
+              id="cf4"
+              x="0"
+              y="0"
+              width="100%"
+              height="100%"
+              color-interpolation-filters="sRGB"
+            >
+              <feTurbulence
+                type="fractalNoise"
+                baseFrequency="0.0018 0.0048"
+                numOctaves="5"
+                seed="61"
+              />
+              <feColorMatrix
+                values="0 -0.42 0 0 0.97  0 -0.40 0 0 0.98  0 -0.30 0 0 1  3.3 0 0 0 -0.8"
+              />
+            </filter>
+            <rect width="100%" height="100%" filter="url(#cf4)" /></svg
+          ><svg
+            class="cl dense"
+            style="--t: 8svh; --h: 56svh; --d: 95s; --r: normal"
+            aria-hidden="true"
+          >
+            <filter
+              id="cf5"
+              x="0"
+              y="0"
+              width="100%"
+              height="100%"
+              color-interpolation-filters="sRGB"
+            >
+              <feTurbulence
+                type="fractalNoise"
+                baseFrequency="0.0026 0.0060"
+                numOctaves="5"
+                seed="83"
+              />
+              <feColorMatrix
+                values="0 -0.42 0 0 0.97  0 -0.40 0 0 0.98  0 -0.30 0 0 1  3.3 0 0 0 -0.85"
+              />
+            </filter>
+            <rect width="100%" height="100%" filter="url(#cf5)" /></svg
+          ><svg
+            class="cl puff"
+            style="--t: -2svh; --h: 44svh; --d: 90s; --r: normal"
+            aria-hidden="true"
+          >
+            <filter
+              id="cf6"
+              x="0"
+              y="0"
+              width="100%"
+              height="100%"
+              color-interpolation-filters="sRGB"
+            >
+              <feTurbulence
+                type="fractalNoise"
+                baseFrequency="0.0020 0.0050"
+                numOctaves="5"
+                seed="12"
+              />
+              <feColorMatrix
+                values="-0.8 0 0 0 1.27  -0.76 0 0 0 1.3  -0.72 0 0 0 1.3  6.5 0 0 0 -2.7"
+              />
+            </filter>
+            <rect width="100%" height="100%" filter="url(#cf6)" /></svg
+          ><svg
+            class="cl puff"
+            style="--t: 14svh; --h: 40svh; --d: 70s; --r: reverse"
+            aria-hidden="true"
+          >
+            <filter
+              id="cf7"
+              x="0"
+              y="0"
+              width="100%"
+              height="100%"
+              color-interpolation-filters="sRGB"
+            >
+              <feTurbulence
+                type="fractalNoise"
+                baseFrequency="0.0026 0.0062"
+                numOctaves="5"
+                seed="35"
+              />
+              <feColorMatrix
+                values="-0.8 0 0 0 1.27  -0.76 0 0 0 1.3  -0.72 0 0 0 1.3  6.5 0 0 0 -2.7"
+              />
+            </filter>
+            <rect width="100%" height="100%" filter="url(#cf7)" />
+          </svg>
+        </div>
+        <div class="fog"></div>
+        <canvas class="glass"></canvas><canvas class="rain"></canvas>
+        <div class="flash"></div>
+        <canvas class="bolt-cv"></canvas>
+      </div>
+      <div class="hero-screen">
+        <div class="orbit" id="orbit" role="group" aria-label="天氣卡片，點選可切換天氣">
+          <div class="tile" style="--y: 60px; --r: -26deg; --delay: -0s">
+            <svg class="wx" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <path
+                d="M9.91 27.6C5.39 27.6 2 24.775 2 20.82C2 16.865 5.39 14.04 9.345 14.605C11.04 8.955 15.56 5 21.21 5C27.425 5 31.945 9.52 32.51 15.17C35.9 15.735 38.16 17.995 38.16 21.385C38.16 24.775 35.335 27.6 31.38 27.6H9.91Z"
+                fill="var(--web-weather-cloud-dark)"
+              />
+              <path
+                d="M11 29C12 31 13 32 13 33C13 34.2 12.1 35 11 35C9.9 35 9 34.2 9 33C9 32 10 31 11 29ZM20 32C21 34 22 35 22 36C22 37.2 21.1 38 20 38C18.9 38 18 37.2 18 36C18 35 19 34 20 32ZM29 29C30 31 31 32 31 33C31 34.2 30.1 35 29 35C27.9 35 27 34.2 27 33C27 32 28 31 29 29Z"
+                fill="var(--web-weather-rain)"
+              /></svg
+            >毛毛雨
+          </div>
+          <div class="tile" style="--y: 15px; --r: -13deg; --delay: -0.7s">
+            <svg class="wx" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <path
+                d="M20 28C24.4183 28 28 24.4183 28 20C28 15.5817 24.4183 12 20 12C15.5817 12 12 15.5817 12 20C12 24.4183 15.5817 28 20 28Z"
+                fill="var(--web-weather-sun)"
+              />
+              <path
+                class="ray"
+                d="M31 20H35M27.78 27.78L30.61 30.61M20 31V35M12.22 27.78L9.39 30.61M9 20H5M12.22 12.22L9.39 9.39M20 9V5M27.78 12.22L30.61 9.39"
+                stroke="var(--web-weather-sun)"
+                stroke-linecap="round"
+              /></svg
+            >晴天
+          </div>
+          <div class="tile" style="--y: 0px; --r: 0deg; --delay: -1.4s">
+            <svg class="wx" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <path
+                d="M25 22.25C28.866 22.25 32 19.116 32 15.25C32 11.384 28.866 8.25 25 8.25C21.134 8.25 18 11.384 18 15.25C18 19.116 21.134 22.25 25 22.25Z"
+                fill="var(--web-weather-sun)"
+              />
+              <path
+                class="ray"
+                d="M35 15.25H39M32.07 22.32L34.9 25.15M25 25.25V29.25M17.93 22.32L15.1 25.15M15 15.25H11M17.93 8.18L15.1 5.35M25 5.25V1.25M32.07 8.18L34.9 5.35"
+                stroke="var(--web-weather-sun)"
+                stroke-linecap="round"
+              />
+              <path
+                d="M8.65 35.25C4.85 35.25 2 32.875 2 29.55C2 26.225 4.85 23.85 8.175 24.325C9.6 19.575 13.4 16.25 18.15 16.25C23.375 16.25 27.175 20.05 27.65 24.8C30.5 25.275 32.4 27.175 32.4 30.025C32.4 32.875 30.025 35.25 26.7 35.25H8.65Z"
+                fill="var(--web-weather-cloud)"
+              /></svg
+            >晴時多雲
+          </div>
+          <div class="tile" style="--y: 15px; --r: 13deg; --delay: -2.0999999999999996s">
+            <svg class="wx" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <path
+                d="M9.91 31.6C5.39 31.6 2 28.775 2 24.82C2 20.865 5.39 18.04 9.345 18.605C11.04 12.955 15.56 9 21.21 9C27.425 9 31.945 13.52 32.51 19.17C35.9 19.735 38.16 21.995 38.16 25.385C38.16 28.775 35.335 31.6 31.38 31.6H9.91Z"
+                fill="var(--web-weather-cloud-dark)"
+              /></svg
+            >陰天
+          </div>
+          <div class="tile" style="--y: 60px; --r: 26deg; --delay: -2.8s">
+            <svg class="wx" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <path
+                d="M11 24C7 24 4 21.5 4 18C4 14.5 7 12 10.5 12.5C12 7.5 16 4 21 4C26.5 4 30.5 8 31 13C34 13.5 36 15.5 36 18.5C36 21.5 33.5 24 30 24H11Z"
+                fill="var(--web-weather-cloud-dark)"
+              />
+              <path
+                class="ray"
+                d="M11 29L9 35M31 29L29 35"
+                stroke="var(--web-weather-rain)"
+                stroke-linecap="round"
+              />
+              <path
+                d="M22 22L15 31H20L18 39L27 28H21.5L25 22H22Z"
+                fill="var(--web-weather-lightning)"
+              /></svg
+            >雷雨
+          </div>
+        </div>
+        <div class="hero-copy">
+          <div class="wrap">
+            <h1>旁邊的人，<br />看不出你在看股票。</h1>
+            <p class="lead">用天氣取代敏感數字，探索更低調的公共場合看盤體驗。</p>
+            <p class="lead pos">
+              股票天氣模式 ・ A privacy-focused investment experience<br /><small
+                >自主設計提案，非官方、未上線。研究對象為口袋台股。</small
+              >
+            </p>
+            <div class="actions">
+              <a
+                class="btn"
+                href="https://www.figma.com/proto/3lzZieuVhDgvgGFUuy0g5D?node-id=67-493&starting-point-node-id=67-493&scaling=scale-down"
+                target="_blank"
+                rel="noopener"
+                >體驗天氣模式 &gt;</a
+              ><a
+                class="btn secondary"
+                href="https://www.figma.com/design/3lzZieuVhDgvgGFUuy0g5D"
+                target="_blank"
+                rel="noopener"
+                >Figma 設計檔 &gt;</a
+              ><a
+                class="btn secondary"
+                href="https://www.figma.com/board/FBv6Cts3IzlD9f3PJZy3YD/%E8%82%A1%E7%A5%A8%E5%A4%A9%E6%B0%A3%E6%A8%A1%E5%BC%8F-%E2%80%94-UX-Planning?node-id=0-1&p=f"
+                target="_blank"
+                rel="noopener"
+                >UX 規劃板 &gt;</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="rise" id="rise">
+        <div class="ph L">
+          <div class="phone3d">
+            <div class="cast"></div>
+            <div class="slices">
+              <i style="--z: -1.9px"></i><i style="--z: -3.8px"></i><i style="--z: -5.7px"></i
+              ><i style="--z: -7.6px"></i><i style="--z: -9.5px"></i><i style="--z: -11.4px"></i
+              ><i style="--z: -13.3px"></i><i style="--z: -15.2px"></i><i style="--z: -17.1px"></i
+              ><i style="--z: -19px"></i><i style="--z: -20.9px"></i><i style="--z: -22.8px"></i>
+            </div>
+            <span class="btn-l b1"></span><span class="btn-l b2"></span
+            ><span class="btn-l b3"></span><span class="btn-r"></span>
+            <div class="face">
+              <div class="bezel">
+                <div class="screen">
+                  <img src="web/img/screen-normal-list.png" alt="一般模式的自選股清單" />
+                  <div class="island"><b></b></div>
+                  <div class="glare"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ph R">
+          <div class="phone3d">
+            <div class="cast"></div>
+            <div class="slices">
+              <i style="--z: -1.9px"></i><i style="--z: -3.8px"></i><i style="--z: -5.7px"></i
+              ><i style="--z: -7.6px"></i><i style="--z: -9.5px"></i><i style="--z: -11.4px"></i
+              ><i style="--z: -13.3px"></i><i style="--z: -15.2px"></i><i style="--z: -17.1px"></i
+              ><i style="--z: -19px"></i><i style="--z: -20.9px"></i><i style="--z: -22.8px"></i>
+            </div>
+            <span class="btn-l b1"></span><span class="btn-l b2"></span
+            ><span class="btn-l b3"></span><span class="btn-r"></span>
+            <div class="face">
+              <div class="bezel">
+                <div class="screen">
+                  <img src="web/img/screen-weather-list.png" alt="天氣模式的清單" />
+                  <div class="island"><b></b></div>
+                  <div class="glare"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section id="challenge">
+        <div class="wrap intro" id="chIntro">
+          <div>
+            <h2 class="rv">看盤，也需要一點<span class="big">隱私</span></h2>
+            <div class="principles rv">
+              <ul class="pchips">
+                <li>最小必要改動</li>
+                <li class="x" aria-hidden="true">×</li>
+                <li>隱私融入設計</li>
+                <li class="x" aria-hidden="true">×</li>
+                <li>漸進式資訊揭露</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="wrap">
+          <div class="ov">
+            <div><b>目標使用者</b>想在上班時間低調看股的投資人。</div>
+            <div><b>使用者故事</b>身為重視隱私的投資人，我想用天氣掌握自選股，需要時才看股價。</div>
+            <div><b>設計目標</b>旁人認不出、上手快、操作習慣不變。</div>
+          </div>
+        </div>
+      </section>
+      <section class="hx" id="hx" aria-label="設計歷程：流程、線框、設計系統">
+        <div class="hx-pin">
+          <div class="hx-track" id="hxtrack">
+            <article class="hx-p hx-flow" data-name="User Flow">
+              <div class="fl4">
+                <div class="fl4-bar wrap fl4-hd">
+                  <h2>User Flow</h2>
+                  <div class="rv2">
+                    <p class="sub">使用者流程圖 ・ Happy Path</p>
+                    <button type="button" class="zbtn" id="flowopen">展開完整 User Flow</button>
+                  </div>
+                </div>
+                <div class="vflow wrap" role="group" aria-label="主要流程（直向版，內容與橫向流程圖相同）">
+                  <div class="vn start">天氣預報推播</div>
+                  <div class="va"><span>點擊</span></div>
+                  <div class="vn">進入天氣模式</div>
+                  <div class="va"></div>
+                  <details class="vmore">
+                    <summary><span class="so">展開中間步驟：首次導覽、載入、資料狀態</span><span class="sc">收合中間步驟</span></summary>
+                    <div class="vmid">
+                      <div class="vn dash">通知深連結</div>
+                      <div class="va"></div>
+                      <div class="vn dia">首次使用？</div>
+                      <div class="vgroup">
+                        <span class="vl">是</span>
+                        <div class="vn">圖例導覽 1 頁</div>
+                        <small>按「開始使用」，接著載入；否則直接載入</small>
+                      </div>
+                      <div class="vn">載入自選清單</div>
+                      <div class="va"></div>
+                      <div class="vn dia">資料狀態？</div>
+                      <div class="vgroup grid">
+                        <span class="vl">特殊狀態</span>
+                        <div class="vn">空清單<small>引導加入自選，新增後重新載入</small></div>
+                        <div class="vn">延遲<small>起霧標示＋更新時間</small></div>
+                        <div class="vn">離線<small>保留最後有效資料</small></div>
+                        <div class="vn">休市<small>最近交易日天氣</small></div>
+                      </div>
+                      <div class="va"><span>正常</span></div>
+                    </div>
+                  </details>
+                  <div class="vn hot">天氣清單</div>
+                  <div class="vpar-t">三個重點互動</div>
+                  <div class="vpar">
+                    <div class="vcard">
+                      <b>長按</b>
+                      <div class="vn">偷瞄報價<small>暫時顯示</small></div>
+                      <small class="go">放開即隱藏 ↓</small>
+                      <div class="vn ret">回到天氣清單</div>
+                    </div>
+                    <div class="vcard">
+                      <b>點擊</b>
+                      <div class="vn">個股天氣卡<small>含近日天氣</small></div>
+                      <small class="go">按「關閉」回到天氣清單</small>
+                      <small class="go">或 ↓ 查看完整資訊</small>
+                      <div class="vn sec">個股完整報價<small>離開天氣模式</small></div>
+                    </div>
+                    <div class="vcard wide">
+                      <b>點右上角雨傘</b>
+                      <div class="vn">一般自選股清單</div>
+                      <small class="go">再點雨傘 ↓</small>
+                      <div class="vn ret">回到天氣清單</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="fl4-view">
+                  <div
+                    class="fl4-scroll"
+                    id="flscroll"
+                    tabindex="0"
+                    role="region"
+                    aria-label="主要流程圖，可左右拖曳或用方向鍵捲動"
+                  >
+                    <img
+                      src="web/img/flow-main.png"
+                      alt="主要流程：天氣預報推播進入天氣模式，首次使用看一頁圖例，載入清單，依資料狀態顯示，天氣清單可長按偷瞄報價或點擊看個股天氣卡，再選擇離開天氣模式進入完整報價；點雨傘可切換一般自選股清單。"
+                      width="3000"
+                      height="640"
+                      decoding="async"
+                    />
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article class="hx-p hx-wfp" data-name="Wireflow">
+              <div class="wf4">
+                <div class="wf4-h wrap">
+                  <h3>Wireflow</h3>
+                  <p class="sub rv2">線框稿</p>
+                </div>
+                <div
+                  class="wf-mos"
+                  id="wfmos"
+                  role="img"
+                  aria-label="Wireflow 線框稿總覽：五張手機線框畫面斜向排列"
+                >
+                  <div class="wf-rot" id="wfrot"></div>
+                </div>
+                <div class="wf-src" id="wftrack" hidden>
+                  <figure class="wf-f cur" data-i="0">
+                    <img
+                      src="web/img/wire-a1-lockscreen.png"
+                      alt="線框 A1 鎖屏通知"
+                      width="390"
+                      height="844"
+                      loading="lazy"
+                      decoding="async"
+                      draggable="false"
+                    />
+                    <figcaption><b>A1</b></figcaption>
+                  </figure>
+                  <figure class="wf-f" data-i="1">
+                    <img
+                      src="web/img/wire-a2-onboarding.png"
+                      alt="線框 A2 首次導覽"
+                      width="390"
+                      height="844"
+                      loading="lazy"
+                      decoding="async"
+                      draggable="false"
+                    />
+                    <figcaption><b>A2</b></figcaption>
+                  </figure>
+                  <figure class="wf-f" data-i="2">
+                    <img
+                      src="web/img/wire-a3-weather-list.png"
+                      alt="線框 A3 天氣清單"
+                      width="390"
+                      height="844"
+                      loading="lazy"
+                      decoding="async"
+                      draggable="false"
+                    />
+                    <figcaption><b>A3</b></figcaption>
+                  </figure>
+                  <figure class="wf-f" data-i="3">
+                    <img
+                      src="web/img/wire-a4-peek.png"
+                      alt="線框 A4 長按偷瞄"
+                      width="390"
+                      height="844"
+                      loading="lazy"
+                      decoding="async"
+                      draggable="false"
+                    />
+                    <figcaption><b>A4</b></figcaption>
+                  </figure>
+                  <figure class="wf-f" data-i="4">
+                    <img
+                      src="web/img/wire-a5-weather-card.png"
+                      alt="線框 A5 個股天氣卡"
+                      width="390"
+                      height="844"
+                      loading="lazy"
+                      decoding="async"
+                      draggable="false"
+                    />
+                    <figcaption><b>A5</b></figcaption>
+                  </figure>
+                </div>
+              </div>
+            </article>
+            <article class="hx-p ds hx-ds" data-name="Design System">
+              <div class="wrap">
+                <div class="ds-t">
+                  <h2>Design System</h2>
+                  <div class="rv2">
+                    <p class="sub">設計系統</p>
+                    <p class="lead">
+                      依專案 tokens 整理。<span class="ds-tag new">新功能</span
+                      >是這次天氣模式新增的設定，<span class="ds-tag old">沿用既有</span
+                      >是專案原本的規則。
+                    </p>
+                  </div>
+                </div>
+                <div class="ds-sc" id="dsscroll">
+                  <div class="dsboard fdb">
+                    <div class="col c1">
+                      <section class="fdc">
+                        <h3><i>1</i>字體與字級<span class="ds-tag old">沿用既有</span></h3>
+                        <div class="fonts">
+                          <div><strong>Aa 字</strong><small>Noto Sans TC ｜ 內文</small></div>
+                          <div>
+                            <strong class="num">13,250.67</strong
+                            ><small>Inter ｜ 數字欄位（價格、漲跌、金額）</small>
+                          </div>
+                        </div>
+                        <div class="scale">
+                          <div class="sr">
+                            <span>Display</span><span>28 / 34</span
+                            ><span style="font-size: 22px">今天的天氣有些變化</span>
+                          </div>
+                          <div class="sr">
+                            <span>Title 1</span><span>20 / 26</span
+                            ><span style="font-size: 18px">整體天氣</span>
+                          </div>
+                          <div class="sr">
+                            <span>Title 2</span><span>18 / 24</span
+                            ><span style="font-size: 16px">地點 A</span>
+                          </div>
+                          <div class="sr">
+                            <span>Headline</span><span>17 / 22</span
+                            ><span style="font-size: 15px">還沒有地點</span>
+                          </div>
+                          <div class="sr">
+                            <span>Body</span><span>16 / 22</span
+                            ><span style="font-size: 14px">看完一頁圖例，按「開始使用」</span>
+                          </div>
+                          <div class="sr">
+                            <span>Callout</span><span>15 / 20</span
+                            ><span style="font-size: 13px">新增地點後，就能看到今日天氣</span>
+                          </div>
+                          <div class="sr">
+                            <span>Footnote</span><span>13 / 18</span
+                            ><span style="font-size: 12px">更新 13:30</span>
+                          </div>
+                          <div class="sr">
+                            <span>Caption</span><span>11 / 14</span
+                            ><span style="font-size: 11px">點一下看詳情，長按快速查看</span>
+                          </div>
+                        </div>
+                      </section>
+                    </div>
+                    <div class="col c2">
+                      <section class="fdc">
+                        <h3><i>2</i>色票<span class="ds-tag old">沿用既有</span></h3>
+                        <div class="fg">
+                          <h4>背景</h4>
+                          <div class="sws">
+                            <div>
+                              <i style="background: #000000"></i><b>bg/base</b><em>#000000</em>
+                            </div>
+                            <div>
+                              <i style="background: #1e1e1e"></i><b>bg/surface</b><em>#1E1E1E</em>
+                            </div>
+                            <div>
+                              <i style="background: #2a2a2a"></i><b>bg/navbar</b><em>#2A2A2A</em>
+                            </div>
+                            <div>
+                              <i style="background: #2c2c2e"></i><b>bg/card</b><em>#2C2C2E</em>
+                            </div>
+                            <div>
+                              <i style="background: #3a3a3c"></i><b>bg/elevated</b><em>#3A3A3C</em>
+                            </div>
+                            <div>
+                              <i style="background: #48484a"></i><b>bg/elevated-2</b
+                              ><em>#48484A</em>
+                            </div>
+                            <div>
+                              <i style="background: #ffffff"></i><b>bg/inverse</b><em>#FFFFFF</em>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="fg">
+                          <h4>文字</h4>
+                          <div class="sws">
+                            <div>
+                              <i style="background: #ffffff"></i><b>text/primary</b><em>#FFFFFF</em>
+                            </div>
+                            <div>
+                              <i style="background: #b8b8b8"></i><b>text/secondary</b
+                              ><em>#B8B8B8</em>
+                            </div>
+                            <div>
+                              <i style="background: #8e8e93"></i><b>text/tertiary</b
+                              ><em>#8E8E93</em>
+                            </div>
+                            <div>
+                              <i style="background: #000000"></i><b>text/inverse</b><em>#000000</em>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="fg">
+                          <h4>品牌與強調（品牌色只用於「目前選取」）</h4>
+                          <div class="sws">
+                            <div>
+                              <i style="background: #e8505b"></i><b>brand/primary</b
+                              ><em>#E8505B</em>
+                            </div>
+                            <div>
+                              <i style="background: #ff7a00"></i><b>accent/orange</b
+                              ><em>#FF7A00</em>
+                            </div>
+                            <div>
+                              <i style="background: #f5a623"></i><b>accent/gold</b><em>#F5A623</em>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="fg">
+                          <h4>狀態</h4>
+                          <div class="sws">
+                            <div>
+                              <i style="background: #22b8cf"></i><b>success</b><em>#22B8CF</em>
+                            </div>
+                            <div>
+                              <i style="background: #ffd60a"></i><b>warning</b><em>#FFD60A</em>
+                            </div>
+                            <div>
+                              <i style="background: #d057eb"></i><b>error</b><em>#D057EB</em>
+                            </div>
+                            <div>
+                              <i style="background: #5fa3e5"></i><b>info</b><em>#5FA3E5</em>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="fg">
+                          <h4>漲跌（台股：紅漲、綠跌）</h4>
+                          <div class="sws">
+                            <div>
+                              <i style="background: #ff2d2d"></i><b>market/up</b><em>#FF2D2D</em>
+                            </div>
+                            <div>
+                              <i style="background: #1fd31f"></i><b>market/down</b><em>#1FD31F</em>
+                            </div>
+                            <div>
+                              <i style="background: #ffffff"></i><b>market/flat</b><em>#FFFFFF</em>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="fg">
+                          <h4>天氣（不用紅綠）<span class="ds-tag new">新功能</span></h4>
+                          <div class="sws">
+                            <div>
+                              <i style="background: #f8c46f"></i><b>weather/sun</b><em>#F8C46F</em>
+                            </div>
+                            <div>
+                              <i style="background: #d1d1d6"></i><b>weather/cloud</b
+                              ><em>#D1D1D6</em>
+                            </div>
+                            <div>
+                              <i style="background: #8e8e93"></i><b>weather/cloud-dark</b
+                              ><em>#8E8E93</em>
+                            </div>
+                            <div>
+                              <i style="background: #85b9ec"></i><b>weather/rain</b><em>#85B9EC</em>
+                            </div>
+                            <div>
+                              <i style="background: #ffe566"></i><b>weather/lightning</b
+                              ><em>#FFE566</em>
+                            </div>
+                          </div>
+                        </div>
+                      </section>
+                    </div>
+                    <div class="col c3">
+                      <section class="fdc">
+                        <h3><i>3</i>天氣圖示<span class="ds-tag new">新功能</span></h3>
+                        <div class="icons5">
+                          <div class="ic">
+                            <svg class="wx" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                              <path
+                                d="M20 28C24.4183 28 28 24.4183 28 20C28 15.5817 24.4183 12 20 12C15.5817 12 12 15.5817 12 20C12 24.4183 15.5817 28 20 28Z"
+                                fill="var(--web-weather-sun)"
+                              />
+                              <path
+                                class="ray"
+                                d="M31 20H35M27.78 27.78L30.61 30.61M20 31V35M12.22 27.78L9.39 30.61M9 20H5M12.22 12.22L9.39 9.39M20 9V5M27.78 12.22L30.61 9.39"
+                                stroke="var(--web-weather-sun)"
+                                stroke-linecap="round"
+                              /></svg
+                            ><b>晴天</b><small>狀況很好</small>
+                          </div>
+                          <div class="ic">
+                            <svg class="wx" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                              <path
+                                d="M25 22.25C28.866 22.25 32 19.116 32 15.25C32 11.384 28.866 8.25 25 8.25C21.134 8.25 18 11.384 18 15.25C18 19.116 21.134 22.25 25 22.25Z"
+                                fill="var(--web-weather-sun)"
+                              />
+                              <path
+                                class="ray"
+                                d="M35 15.25H39M32.07 22.32L34.9 25.15M25 25.25V29.25M17.93 22.32L15.1 25.15M15 15.25H11M17.93 8.18L15.1 5.35M25 5.25V1.25M32.07 8.18L34.9 5.35"
+                                stroke="var(--web-weather-sun)"
+                                stroke-linecap="round"
+                              />
+                              <path
+                                d="M8.65 35.25C4.85 35.25 2 32.875 2 29.55C2 26.225 4.85 23.85 8.175 24.325C9.6 19.575 13.4 16.25 18.15 16.25C23.375 16.25 27.175 20.05 27.65 24.8C30.5 25.275 32.4 27.175 32.4 30.025C32.4 32.875 30.025 35.25 26.7 35.25H8.65Z"
+                                fill="var(--web-weather-cloud)"
+                              /></svg
+                            ><b>晴時多雲</b><small>大致不錯</small>
+                          </div>
+                          <div class="ic">
+                            <svg class="wx" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                              <path
+                                d="M9.91 31.6C5.39 31.6 2 28.775 2 24.82C2 20.865 5.39 18.04 9.345 18.605C11.04 12.955 15.56 9 21.21 9C27.425 9 31.945 13.52 32.51 19.17C35.9 19.735 38.16 21.995 38.16 25.385C38.16 28.775 35.335 31.6 31.38 31.6H9.91Z"
+                                fill="var(--web-weather-cloud-dark)"
+                              /></svg
+                            ><b>陰天</b><small>變化不大</small>
+                          </div>
+                          <div class="ic">
+                            <svg class="wx" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                              <path
+                                d="M9.91 27.6C5.39 27.6 2 24.775 2 20.82C2 16.865 5.39 14.04 9.345 14.605C11.04 8.955 15.56 5 21.21 5C27.425 5 31.945 9.52 32.51 15.17C35.9 15.735 38.16 17.995 38.16 21.385C38.16 24.775 35.335 27.6 31.38 27.6H9.91Z"
+                                fill="var(--web-weather-cloud-dark)"
+                              />
+                              <path
+                                d="M11 29C12 31 13 32 13 33C13 34.2 12.1 35 11 35C9.9 35 9 34.2 9 33C9 32 10 31 11 29ZM20 32C21 34 22 35 22 36C22 37.2 21.1 38 20 38C18.9 38 18 37.2 18 36C18 35 19 34 20 32ZM29 29C30 31 31 32 31 33C31 34.2 30.1 35 29 35C27.9 35 27 34.2 27 33C27 32 28 31 29 29Z"
+                                fill="var(--web-weather-rain)"
+                              /></svg
+                            ><b>毛毛雨</b><small>稍微轉弱</small>
+                          </div>
+                          <div class="ic">
+                            <svg class="wx" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                              <path
+                                d="M11 24C7 24 4 21.5 4 18C4 14.5 7 12 10.5 12.5C12 7.5 16 4 21 4C26.5 4 30.5 8 31 13C34 13.5 36 15.5 36 18.5C36 21.5 33.5 24 30 24H11Z"
+                                fill="var(--web-weather-cloud-dark)"
+                              />
+                              <path
+                                class="ray"
+                                d="M11 29L9 35M31 29L29 35"
+                                stroke="var(--web-weather-rain)"
+                                stroke-linecap="round"
+                              />
+                              <path
+                                d="M22 22L15 31H20L18 39L27 28H21.5L25 22H22Z"
+                                fill="var(--web-weather-lightning)"
+                              /></svg
+                            ><b>雷雨</b><small>需要留意</small>
+                          </div>
+                        </div>
+                        <p class="cap">
+                          清單用 40 px、天氣卡用 96 px。判定依「當日漲跌幅」，門檻 0.5% 與 2%
+                          為起始值，未經使用者驗證。
+                        </p>
+                      </section>
+                      <section class="fdc">
+                        <h3>
+                          <i>4</i>按鈕（Primary Button）<span class="ds-tag old">沿用既有</span>
+                        </h3>
+                        <div class="btnrow">
+                          <span>預設</span
+                          ><button type="button" style="background: #ff7a00">開始使用</button>
+                        </div>
+                        <div class="btnrow">
+                          <span>按下</span
+                          ><button type="button" style="background: #db6900">開始使用</button>
+                        </div>
+                        <div class="btnrow">
+                          <span>停用</span
+                          ><button type="button" style="background: #3a3a3c; color: #8e8e93">
+                            開始使用
+                          </button>
+                        </div>
+                        <p class="cap">
+                          一個畫面只放一顆主要行動按鈕。按下與停用是依 Component token
+                          繪製的示意狀態。
+                        </p>
+                      </section>
+                    </div>
+                    <div class="col c4">
+                      <section class="fdc">
+                        <h3><i>5</i>元件<span class="ds-tag new">新功能</span></h3>
+                        <h4>Weather Row（天氣列）</h4>
+                        <div class="wrow">
+                          <b>地點 A</b
+                          ><span
+                            ><svg class="wx" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                              <path
+                                d="M9.91 31.6C5.39 31.6 2 28.775 2 24.82C2 20.865 5.39 18.04 9.345 18.605C11.04 12.955 15.56 9 21.21 9C27.425 9 31.945 13.52 32.51 19.17C35.9 19.735 38.16 21.995 38.16 25.385C38.16 28.775 35.335 31.6 31.38 31.6H9.91Z"
+                                fill="var(--web-weather-cloud-dark)"
+                              /></svg
+                            >陰天</span
+                          >
+                        </div>
+                        <h4>Weather Summary Card（摘要卡）</h4>
+                        <div class="sumc">
+                          <div>
+                            <small>整體天氣</small
+                            ><span
+                              ><svg class="wx" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                                <path
+                                  d="M9.91 31.6C5.39 31.6 2 28.775 2 24.82C2 20.865 5.39 18.04 9.345 18.605C11.04 12.955 15.56 9 21.21 9C27.425 9 31.945 13.52 32.51 19.17C35.9 19.735 38.16 21.995 38.16 25.385C38.16 28.775 35.335 31.6 31.38 31.6H9.91Z"
+                                  fill="var(--web-weather-cloud-dark)"
+                                /></svg
+                              >陰天</span
+                            >
+                          </div>
+                          <div>
+                            <small>區域天氣</small
+                            ><span
+                              ><svg class="wx" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                                <path
+                                  d="M9.91 31.6C5.39 31.6 2 28.775 2 24.82C2 20.865 5.39 18.04 9.345 18.605C11.04 12.955 15.56 9 21.21 9C27.425 9 31.945 13.52 32.51 19.17C35.9 19.735 38.16 21.995 38.16 25.385C38.16 28.775 35.335 31.6 31.38 31.6H9.91Z"
+                                  fill="var(--web-weather-cloud-dark)"
+                                /></svg
+                              >陰天</span
+                            >
+                          </div>
+                        </div>
+                        <h4>Status Banner（資料狀態提示列）</h4>
+                        <div class="bans">
+                          <div style="border-color: #ffd60a">
+                            資料延遲，目前顯示的天氣可能不是最新
+                          </div>
+                          <div style="border-color: #5fa3e5">目前離線，顯示最後更新的資料</div>
+                        </div>
+                        <h4>Peek Popover（長按偷瞄浮窗）</h4>
+                        <div class="peek">
+                          <div><b>示範科技</b> 0000</div>
+                          <div class="pq"><strong>128.50</strong><span>▼2.50（-1.91%）</span></div>
+                          <small>放開即隱藏　示意數值</small>
+                        </div>
+                      </section>
+                    </div>
+                    <div class="col c5">
+                      <section class="fdc">
+                        <h3><i>6</i>圓角與間距<span class="ds-tag old">沿用既有</span></h3>
+                        <h4>圓角</h4>
+                        <div class="rads">
+                          <div><i style="border-radius: 4px"></i><em>xs 4</em></div>
+                          <div><i style="border-radius: 6px"></i><em>sm 6</em></div>
+                          <div><i style="border-radius: 8px"></i><em>md 8</em></div>
+                          <div><i style="border-radius: 12px"></i><em>lg 12</em></div>
+                          <div><i style="border-radius: 16px"></i><em>xl 16</em></div>
+                          <div><i style="border-radius: 999px"></i><em>pill 999</em></div>
+                        </div>
+                        <h4>間距</h4>
+                        <div class="spcs">
+                          <div class="sp"><span>space/1 ・ 4</span><i style="width: 16px"></i></div>
+                          <div class="sp"><span>space/2 ・ 8</span><i style="width: 32px"></i></div>
+                          <div class="sp">
+                            <span>space/3 ・ 12</span><i style="width: 48px"></i>
+                          </div>
+                          <div class="sp">
+                            <span>space/4 ・ 16</span><i style="width: 64px"></i>
+                          </div>
+                          <div class="sp">
+                            <span>space/5 ・ 20</span><i style="width: 80px"></i>
+                          </div>
+                          <div class="sp">
+                            <span>space/6 ・ 24</span><i style="width: 96px"></i>
+                          </div>
+                          <div class="sp">
+                            <span>space/8 ・ 32</span><i style="width: 128px"></i>
+                          </div>
+                        </div>
+                        <p class="cap">
+                          間距長條放大 4 倍顯示。頁面左右邊距與卡片內距依 Guidelines.md，不另列。
+                        </p>
+                      </section>
+                    </div>
+                  </div>
+                </div>
+                <div class="ds-nav">
+                  <button type="button" class="ds-prev" aria-label="上一張設定卡片">‹</button>
+                  <button type="button" class="ds-next" aria-label="下一張設定卡片">›</button>
+                </div>
+              </div>
+            </article>
+          </div>
+          <nav class="hx-nav" aria-label="章節">
+            <span class="hx-prog"><i id="hxbar"></i></span
+            ><span class="hx-chips" id="hxchips"></span>
+          </nav>
+        </div>
+      </section>
+      <dialog class="fd2" id="flowdlg" aria-label="完整 User Flow">
+        <div class="fd2-bar">
+          <span>完整 User Flow ・ 拖曳平移，按鈕或 Ctrl／⌘＋滾輪縮放</span
+          ><span
+            ><button type="button" class="zt" id="zout" aria-label="縮小" title="縮小">
+              <svg
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14" />
+              </svg></button
+            ><button type="button" class="zt" id="zin" aria-label="放大" title="放大">
+              <svg
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 5v14M5 12h14" />
+              </svg></button
+            ><button type="button" class="zt" id="zfit" aria-label="重設檢視" title="重設檢視">
+              <svg
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+              </svg></button
+            ><button type="button" class="zt" id="flowclose" aria-label="關閉" title="關閉">
+              <svg
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg></button
+          ></span>
+        </div>
+        <div class="fd2-vp" id="zvp">
+          <img
+            id="zimg"
+            src="web/img/flow-full.jpg"
+            alt="完整 User Flow 流程圖，含資料狀態說明、圖例與設計重點"
+            draggable="false"
+          />
+        </div>
+      </dialog>
+      <section class="modes story" id="modes" data-step="0">
+        <div class="story-pin">
+          <div class="story-grid">
+            <div class="story-text">
+              <p class="story-eye">Design Solution</p>
+              <h2 id="story-title">從通知開始，保留隱私。</h2>
+              <p class="story-sub" id="story-sub">
+                以天氣通知取代股票推播，隱藏敏感資訊。
+              </p>
+              <ol class="story-steps">
+                <li
+                  data-step="0"
+                  data-title="從通知開始，保留隱私。"
+                  data-sub="以天氣通知取代股票推播，隱藏敏感資訊。"
+                >
+                  <button type="button">
+                    <b>收到通知</b
+                    ><span
+                      >推播只說「今天的天氣有些變化」，不出現股名與漲跌。</span
+                    >
+                  </button>
+                </li>
+                <li
+                  data-step="1"
+                  data-title="一頁圖例，快速上手。"
+                  data-sub="透過五種天氣圖例，理解漲跌資訊。"
+                >
+                  <button type="button">
+                    <b>首次導覽</b><span>第一次進入，用一頁圖例看懂五種天氣，按「開始使用」。</span>
+                  </button>
+                </li>
+                <li
+                  data-step="2"
+                  data-title="改變資訊，不改變習慣。"
+                  data-sub="以天氣轉譯股市資訊，保留原有操作習慣。"
+                >
+                  <button type="button">
+                    <b>資訊隱藏</b><span>股名變地點，漲跌變天氣。分頁、摘要卡和列表都保留。</span>
+                  </button>
+                </li>
+                <li
+                  data-step="3"
+                  data-title="長按查看，放開即隱藏。"
+                  data-sub="無須切換模式，即可暫時查看個股報價。"
+                >
+                  <button type="button">
+                    <b>快速查看</b><span>按住一列偷看股價，放開就隱藏。</span>
+                  </button>
+                </li>
+                <li
+                  data-step="4"
+                  data-title="想看多少，由你決定。"
+                  data-sub="從近日天氣到完整報價，依需求揭露資訊。"
+                >
+                  <button type="button">
+                    <b>想看更多</b><span>先查看近日天氣，再選擇進入完整報價。</span>
+                  </button>
+                </li>
+              </ol>
+            </div>
+            <div class="story-stage">
+              <div class="story-phone">
+                <i class="sb l1"></i><i class="sb l2"></i><i class="sb l3"></i><i class="sb r1"></i
+                ><i class="sisl"></i
+                ><img
+                  data-step="0"
+                  src="web/img/screen-lock.png"
+                  alt="鎖屏畫面，推播通知彈出前"
+                /><img
+                  data-step="1"
+                  src="web/img/screen-onboarding.png"
+                  alt="首次導覽的圖例頁"
+                /><img
+                  data-step="2"
+                  src="web/img/screen-weather-list.png"
+                  alt="天氣模式的清單"
+                /><img data-step="3" src="web/img/screen-peek.png" alt="長按時暫時顯示股價" /><img
+                  data-step="4"
+                  src="web/img/screen-weather-card.png"
+                  alt="個股天氣卡"
+                /><i
+                  class="hl"
+                  data-step="2"
+                  style="left: 0.8%; top: 30.4%; width: 26%; height: 58%"
+                ></i
+                ><i
+                  class="hl"
+                  data-step="2"
+                  style="left: 62.5%; top: 30.4%; width: 36.5%; height: 58%"
+                ></i
+                ><i
+                  class="hl"
+                  data-step="3"
+                  style="left: 0.8%; top: 46.9%; width: 98.4%; height: 8.3%"
+                ></i
+                ><i
+                  class="hl"
+                  data-step="3"
+                  style="left: 6%; top: 31.3%; width: 88%; height: 14.7%"
+                ></i>
+                <div
+                  class="pop"
+                  data-step="0"
+                  role="img"
+                  aria-label="鎖屏通知：今日天氣預報，今天的天氣有些變化，點擊查看最新天氣狀況"
+                ></div>
+                <i
+                  class="hl"
+                  data-step="0"
+                  style="left: 5%; top: 85.3%; width: 90%; height: 10.7%"
+                ></i>
+                <div class="note" data-step="0" style="--x: 100%; --y: 90.6%">
+                  <i></i><span>推播：沒有股名、漲跌</span>
+                </div>
+                <div class="note left" data-step="2" style="--x: 20%; --y: 34.4%">
+                  <i></i><span>股名變地點</span>
+                </div>
+                <div class="note" data-step="2" style="--x: 100%; --y: 42.7%">
+                  <i></i><span>漲跌變天氣</span>
+                </div>
+                <div class="note left" data-step="3" style="--x: 21%; --y: 51%">
+                  <i></i><span>按住這一列</span>
+                </div>
+                <div class="note" data-step="3" style="--x: 87%; --y: 38.5%">
+                  <i></i><span>放開就隱藏</span>
+                </div>
+                <i
+                  class="hl"
+                  data-step="1"
+                  style="left: 5%; top: 14.3%; width: 90%; height: 33.6%"
+                ></i
+                ><i
+                  class="hl"
+                  data-step="4"
+                  style="left: 5.5%; top: 71.4%; width: 89%; height: 11.8%"
+                ></i
+                ><i
+                  class="hl"
+                  data-step="4"
+                  style="left: 5.5%; top: 87.2%; width: 89%; height: 5.2%"
+                ></i>
+                <div class="note" data-step="1" style="--x: 100%; --y: 31%">
+                  <i></i><span>五種天氣圖例</span>
+                </div>
+                <div class="note" data-step="4" style="--x: 100%; --y: 77.3%">
+                  <i></i><span>先看近日天氣</span>
+                </div>
+                <div class="note" data-step="4" style="--x: 100%; --y: 89.8%">
+                  <i></i><span>再進入完整報價</span>
+                </div>
+              </div>
+            </div>
+            <div></div>
+          </div>
+        </div>
+      </section>
+      <section class="end" id="prototype">
+        <div class="wrap">
+          <h2>今天，你的股市是什麼天氣？</h2>
+          <p>試玩任務：按住地點 C、點擊地點 D、切換一般模式。</p>
+          <a
+            class="btn"
+            href="https://www.figma.com/proto/3lzZieuVhDgvgGFUuy0g5D?node-id=67-493&starting-point-node-id=67-493&scaling=scale-down"
+            target="_blank"
+            rel="noopener"
+            >開啟 Figma Prototype &gt;</a
+          >
+        </div>
+      </section>
+    </main>
+    <script src="web/js/hero-orbit.js"></script>
+    <script src="web/vendor/three.min.js"></script>
+    <script src="web/js/hero-screens.js"></script>
+    <script src="web/js/hero-phones.js"></script>
+    <script src="web/js/tokens-tabs.js"></script>
+    <script src="web/js/page.js"></script>
+  </body>
+</html>
