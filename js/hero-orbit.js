@@ -11,26 +11,34 @@
     still = matchMedia("(prefers-reduced-motion: reduce)");
   let active = 3,
     visible = true,
-    hold = 0;
-  function layout() {
+    hold = 0,
+    stepPx = 1,
+    dragging = false,
+    lastMood = -1;
+  const mod = (n) => ((n % total) + total) % total;
+  function layout(pos = active) {
     const w = cards[0].offsetWidth,
       step = Math.min(Math.max(innerWidth * 0.24, w * 1.08), w * 1.75);
+    stepPx = step;
     cards.forEach((c, i) => {
-      let o = (((i - active) % total) + total) % total;
+      let o = (((i - pos) % total) + total) % total;
       if (o > total / 2) o -= total;
       const a = Math.abs(o),
         scale = o === 0 ? 1.14 : 1 - Math.min(a, 3) * 0.07,
         far = a > 2;
       const jumped = c.dataset.o !== undefined && Math.abs(o - c.dataset.o) > total / 2;
-      c.style.transition = jumped ? "none" : "";
+      c.style.transition = jumped || dragging ? "none" : "";
       c.style.transform = `translate(${o * step}px,${o * o * w * 0.07}px) rotate(${o * 8}deg) scale(${scale})`;
       c.style.opacity = far ? 0 : 1;
       c.style.pointerEvents = far ? "none" : "auto";
       c.style.zIndex = 10 - a;
       c.dataset.o = o;
     });
-    moods.forEach((m, i) => m.classList.toggle("on", i === active % names.length));
-    window.__wx && window.__wx(active % names.length);
+    const mood = mod(Math.round(pos)) % names.length;
+    if (mood === lastMood) return;
+    lastMood = mood;
+    moods.forEach((m, i) => m.classList.toggle("on", i === mood));
+    window.__wx && window.__wx(mood);
   }
   function scroll() {
     if (still.matches) {
@@ -64,6 +72,93 @@
       }
     });
   });
+  // 拖拉 + 慣性：按住卡片左右拖，放開時依甩動速度多滑幾張，最後吸附到整張
+  orbit.style.touchAction = "pan-y";
+  let startX = 0,
+    startPos = 0,
+    curPos = 0,
+    pid = null,
+    moved = false,
+    raf = 0,
+    samples = [];
+  function stopGlide() {
+    if (!raf) return;
+    cancelAnimationFrame(raf);
+    raf = 0;
+    dragging = false;
+    active = mod(Math.round(curPos));
+    layout();
+  }
+  function glide(from, to, ms) {
+    const t0 = performance.now();
+    const tick = (t) => {
+      const k = Math.min((t - t0) / ms, 1),
+        e = 1 - Math.pow(1 - k, 3);
+      curPos = from + (to - from) * e;
+      layout(curPos);
+      if (k < 1) {
+        raf = requestAnimationFrame(tick);
+        return;
+      }
+      raf = 0;
+      dragging = false;
+      active = mod(Math.round(to));
+      layout();
+      schedule();
+    };
+    raf = requestAnimationFrame(tick);
+  }
+  orbit.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    stopGlide();
+    pid = e.pointerId;
+    startX = e.clientX;
+    startPos = active;
+    moved = false;
+    samples = [[performance.now(), e.clientX]];
+  });
+  orbit.addEventListener("pointermove", (e) => {
+    if (e.pointerId !== pid) return;
+    const dx = e.clientX - startX;
+    if (!moved) {
+      if (Math.abs(dx) < 6) return;
+      moved = dragging = true;
+      orbit.setPointerCapture(pid);
+      orbit.classList.add("dragging");
+    }
+    const now = performance.now();
+    samples.push([now, e.clientX]);
+    while (samples.length > 2 && now - samples[0][0] > 100) samples.shift();
+    curPos = startPos - dx / stepPx;
+    layout(curPos);
+  });
+  function endDrag(e) {
+    if (e.pointerId !== pid) return;
+    pid = null;
+    if (!moved) return;
+    orbit.classList.remove("dragging");
+    // 放開前 100ms 內的速度（px/ms）；停住不動再放開就不算甩動
+    const now = performance.now(),
+      [t0, x0] = samples[0],
+      v = now - samples[samples.length - 1][0] > 80 ? 0 : (e.clientX - x0) / Math.max(now - t0, 16);
+    const flick = Math.max(-4, Math.min(4, (-v * 320) / stepPx)),
+      target = Math.round(curPos + flick);
+    glide(curPos, target, 450 + Math.abs(target - curPos) * 220);
+  }
+  orbit.addEventListener("pointerup", endDrag);
+  orbit.addEventListener("pointercancel", endDrag);
+  // 拖拉結束時不要誤觸點擊
+  orbit.addEventListener(
+    "click",
+    (e) => {
+      if (moved) {
+        e.stopPropagation();
+        e.preventDefault();
+        moved = false;
+      }
+    },
+    true,
+  );
   layout();
   scroll();
   addEventListener("resize", () => {
@@ -75,7 +170,7 @@
   function schedule() {
     clearTimeout(tm);
     tm = setTimeout(() => {
-      if (!still.matches && visible && !document.hidden) {
+      if (!still.matches && visible && !document.hidden && !dragging) {
         active = (active + 1) % total;
         layout();
       }

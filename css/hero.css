@@ -360,3 +360,13 @@
 .meta {
   position: relative;
 }
+
+.orbit {
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.orbit.dragging,
+.orbit.dragging * {
+  cursor: grabbing;
+}

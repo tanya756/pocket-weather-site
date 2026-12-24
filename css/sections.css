@@ -1,13 +1,4 @@
 /* ===== v3 新增區塊 ===== */
-.hero .pos {
-  font-size: 14px;
-  margin-top: 10px;
-  max-width: none;
-}
-.hero .pos small {
-  font-size: 13px;
-  opacity: 0.85;
-}
 
 h2 {
   font-size: var(--web-h2);
