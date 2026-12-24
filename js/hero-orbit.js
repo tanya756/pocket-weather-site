@@ -75,6 +75,8 @@
   // 拖拉 + 慣性：按住卡片左右拖，放開時依甩動速度多滑幾張，最後吸附到整張
   orbit.style.touchAction = "pan-y";
   let startX = 0,
+    startY = 0,
+    slop = 6,
     startPos = 0,
     curPos = 0,
     pid = null,
@@ -113,6 +115,8 @@
     stopGlide();
     pid = e.pointerId;
     startX = e.clientX;
+    startY = e.clientY;
+    slop = e.pointerType === "mouse" ? 6 : 10;
     startPos = active;
     moved = false;
     samples = [[performance.now(), e.clientX]];
@@ -121,7 +125,8 @@
     if (e.pointerId !== pid) return;
     const dx = e.clientX - startX;
     if (!moved) {
-      if (Math.abs(dx) < 6) return;
+      // 手指要明顯橫向移動才算拖拉；偏垂直的手勢留給頁面捲動
+      if (Math.abs(dx) < slop || Math.abs(dx) < Math.abs(e.clientY - startY) * 1.2) return;
       moved = dragging = true;
       orbit.setPointerCapture(pid);
       orbit.classList.add("dragging");
@@ -138,9 +143,12 @@
     if (!moved) return;
     orbit.classList.remove("dragging");
     // 放開前 100ms 內的速度（px/ms）；停住不動再放開就不算甩動
+    // pointercancel（例如瀏覽器接手捲動）沒有可靠座標，用最後一筆紀錄代替
     const now = performance.now(),
+      last = samples[samples.length - 1],
+      endX = e.type === "pointercancel" ? last[1] : e.clientX,
       [t0, x0] = samples[0],
-      v = now - samples[samples.length - 1][0] > 80 ? 0 : (e.clientX - x0) / Math.max(now - t0, 16);
+      v = now - last[0] > 80 ? 0 : (endX - x0) / Math.max(now - t0, 16);
     const flick = Math.max(-4, Math.min(4, (-v * 320) / stepPx)),
       target = Math.round(curPos + flick);
     glide(curPos, target, 450 + Math.abs(target - curPos) * 220);
