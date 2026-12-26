@@ -109,8 +109,8 @@
     min-height: 720px;
   }
 }
-/* 手機橫向：卡片與字級縮小，首屏就看得到標題和按鈕 */
-@media (orientation: landscape) and (max-height: 500px) {
+/* 手機橫向與矮視窗：卡片與字級縮小，首屏就看得到標題和按鈕 */
+@media (orientation: landscape) and (max-height: 599px) {
   .hero {
     --card: clamp(76px, 22svh, 104px);
   }
@@ -141,5 +141,20 @@
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
+  }
+}
+/* 直向小螢幕（例如 320×568）同樣讓按鈕留在首屏 */
+@media (orientation: portrait) and (max-height: 620px) {
+  .hero {
+    --card: clamp(96px, 20svh, 124px);
+  }
+  .hero-screen {
+    min-height: 520px;
+  }
+  .hero-copy {
+    padding-bottom: 16px;
+  }
+  .rise {
+    margin-top: 0;
   }
 }
