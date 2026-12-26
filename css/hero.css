@@ -159,6 +159,7 @@
   margin-top: 20px;
 }
 .btn.secondary {
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
 .btn {

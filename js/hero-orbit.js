@@ -548,6 +548,8 @@
   }
   function size() {
     const r = hero.getBoundingClientRect();
+    // 手機網址列收合也會觸發 resize：尺寸沒變就不重建，避免雨滴整片重新跳出來
+    if (W === Math.round(r.width) && H === Math.round(r.height)) return;
     W = cv.width = bc.width = gc.width = Math.round(r.width);
     H = cv.height = bc.height = gc.height = Math.round(r.height);
     Y1 = Math.min(H, innerHeight * 1.05);

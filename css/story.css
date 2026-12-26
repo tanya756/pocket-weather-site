@@ -215,7 +215,7 @@
 .note.on {
   opacity: 1;
 }
-@media (max-width: 900px) {
+@media (max-width: 900px), (max-height: 500px) {
   .story-pin {
     align-items: flex-start;
   }
@@ -353,4 +353,71 @@
   .story-sub {
     transition: none;
   }
+}
+
+/* 手機橫放：手機畫面在左、文字在右，全部放進一個畫面 */
+@media (max-height: 500px) {
+  .story-pin {
+    min-height: 0;
+  }
+  .story-grid {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    align-content: center;
+    gap: 4px 40px;
+    padding: 16px clamp(24px, 6vw, 64px);
+  }
+  .story-stage {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    height: 100%;
+  }
+  .story-phone {
+    height: calc(100svh - 52px);
+  }
+  .story-eye,
+  .story-text h2,
+  .story-steps {
+    grid-column: 2;
+  }
+  .story-eye {
+    margin: auto 0 0;
+  }
+  .story-text h2 {
+    text-align: left;
+    font-size: 26px;
+  }
+  .story-steps {
+    align-self: start;
+    margin-top: 12px;
+    padding-bottom: 90px;
+  }
+  .story-steps span {
+    padding: 0 56px 0 0;
+    text-align: left;
+  }
+}
+/* 中文斷行：避免最後一行只剩一兩個字 */
+@media (max-width: 900px) {
+  .story-steps span,
+  .hero .lead,
+  .end p {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+}
+@media (max-width: 360px) {
+  .hero h1 {
+    font-size: 29px;
+  }
+  .end h2 {
+    font-size: 26px;
+  }
+}
+.end h2 {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
 }

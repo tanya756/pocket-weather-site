@@ -1,5 +1,5 @@
 (() => {
-  const mq = matchMedia("(max-width:900px)"),
+  const mq = matchMedia("(max-width:900px), (max-height:500px)"),
     reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
   /* ---------- 02 flow ---------- */
   const sc = document.getElementById("flscroll");
@@ -201,7 +201,7 @@
       rot.appendChild(f);
     }
     const mos = document.getElementById("wfmos"),
-      dm = matchMedia("(min-width:901px)"),
+      dm = matchMedia("(min-width:901px) and (min-height:501px)"),
       T = Math.tan((17 * Math.PI) / 180),
       C = Math.cos((17 * Math.PI) / 180);
     function cut() {
@@ -268,7 +268,7 @@
       pd = dsc.closest(".hx-ds");
     const WL = () => Math.round(Math.min(innerWidth * 0.45, 640));
     const ps = [...tr.children],
-      mq = matchMedia("(max-width:900px)");
+      mq = matchMedia("(max-width:900px), (max-height:500px)");
     let cur = -1;
     ps.forEach((p, i) => {
       const b = document.createElement("button");
@@ -280,7 +280,9 @@
     const cb = [...chips.children];
     const ex = (el) => Math.max(el.scrollWidth - el.clientWidth, 0);
     function dist() {
-      return Math.max(tr.scrollWidth - hx.clientWidth, 0);
+      // 用最後一張面板的右緣，不用 scrollWidth：Safari、Firefox 會把溢出的線框圖也算進去，捲到底會露出空白
+      const z = ps[ps.length - 1];
+      return Math.max(z.offsetLeft + z.offsetWidth - hx.clientWidth, 0);
     }
     function segs() {
       const d = dist(),

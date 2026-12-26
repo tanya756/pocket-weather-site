@@ -540,12 +540,12 @@ dialog.sheet::backdrop {
     display: none;
   }
 }
-@media (max-width: 900px) {
+@media (max-width: 900px), (max-height: 500px) {
   .hl {
     display: none;
   }
 }
-@media (max-width: 900px) {
+@media (max-width: 900px), (max-height: 500px) {
   .fl4-bar {
     align-items: flex-start;
   }
