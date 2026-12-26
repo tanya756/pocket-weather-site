@@ -272,8 +272,15 @@
   }
   addEventListener("resize", layout);
   layout();
+  // 3D 畫面中斷時改顯示 CSS 手機，恢復後再換回來
   cv.addEventListener("webglcontextlost", (e) => {
     e.preventDefault();
+    cv.hidden = true;
+    rise.classList.remove("gl");
   });
-  cv.addEventListener("webglcontextrestored", render);
+  cv.addEventListener("webglcontextrestored", () => {
+    cv.hidden = false;
+    rise.classList.add("gl");
+    layout();
+  });
 })();

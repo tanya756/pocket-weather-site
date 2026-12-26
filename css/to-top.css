@@ -109,6 +109,31 @@
     min-height: 720px;
   }
 }
+/* 手機橫向：卡片與字級縮小，首屏就看得到標題和按鈕 */
+@media (orientation: landscape) and (max-height: 500px) {
+  .hero {
+    --card: clamp(76px, 22svh, 104px);
+  }
+  .hero-screen {
+    min-height: 360px;
+  }
+  .hero h1 {
+    font-size: clamp(22px, 7.4svh, 32px);
+  }
+  .hero .lead {
+    margin-top: 6px;
+    font-size: 14px;
+  }
+  .hero .actions {
+    margin-top: 10px;
+  }
+  .hero-copy {
+    padding-bottom: 14px;
+  }
+  .rise {
+    margin-top: 0;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

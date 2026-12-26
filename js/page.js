@@ -38,7 +38,16 @@
     tx = 0,
     ty = 0,
     fit = 1;
+  // 圖片至少留 80px 在畫面內，避免拖到完全看不見
+  const keep = (t, size, view) => {
+    const m = Math.min(80, size);
+    return Math.min(Math.max(t, m - size), view - m);
+  };
   const apply = () => {
+    if (vp.clientWidth) {
+      tx = keep(tx, (zi.naturalWidth || 3200) * z, vp.clientWidth);
+      ty = keep(ty, (zi.naturalHeight || 1371) * z, vp.clientHeight);
+    }
     zi.style.transform = "translate(" + tx + "px," + ty + "px) scale(" + z + ")";
   };
   function fitAll() {
@@ -61,8 +70,24 @@
     z = nz;
     apply();
   }
+  // 旋轉或改變視窗大小後重新置中
+  let vw = 0,
+    vh = 0;
+  const refit = () => {
+    if (!dlg.open) return;
+    const w = vp.clientWidth,
+      h = vp.clientHeight;
+    if (w === vw && Math.abs(h - vh) < 120) return; // 忽略網址列收合造成的小變化
+    vw = w;
+    vh = h;
+    fitAll();
+  };
+  addEventListener("resize", refit);
+  zi.addEventListener("load", () => dlg.open && fitAll());
   document.getElementById("flowopen").onclick = () => {
     dlg.showModal();
+    vw = vp.clientWidth;
+    vh = vp.clientHeight;
     fitAll();
   };
   document.getElementById("flowclose").onclick = () => dlg.close();

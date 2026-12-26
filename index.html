@@ -23,10 +23,8 @@
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&family=Noto+Sans+TC:wght@400..900&display=swap"
-    />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&family=Noto+Sans+TC:wght@400..900&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&family=Noto+Sans+TC:wght@400..900&display=swap" /></noscript>
     <link rel="stylesheet" href="css/web-tokens.css" />
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/hero.css" />
@@ -463,7 +461,7 @@
                     aria-label="主要流程圖，可左右拖曳或用方向鍵捲動"
                   >
                     <img
-                      src="img/flow-main.png"
+                      src="img/flow-main.png" loading="lazy"
                       alt="主要流程：天氣預報推播進入天氣模式，首次使用看一頁圖例，載入清單，依資料狀態顯示，天氣清單可長按偷瞄報價或點擊看個股天氣卡，再選擇離開天氣模式進入完整報價；點雨傘可切換一般自選股清單。"
                       width="3000"
                       height="640"
@@ -1009,7 +1007,7 @@
         <div class="fd2-vp" id="zvp">
           <img
             id="zimg"
-            src="img/flow-full.jpg"
+            src="img/flow-full.jpg" loading="lazy"
             alt="完整 User Flow 流程圖，含資料狀態說明、圖例與設計重點"
             draggable="false"
           />
@@ -1185,6 +1183,10 @@
         </div>
       </section>
     </main>
+    <nav class="pager wrap" aria-label="作品集導覽">
+      <a class="home" href="https://tanya756.github.io/portfolio2026/home.html#work">返回作品集</a>
+      <a class="next-project" href="https://tanya756.github.io/etf-income-case-study/"><small>下一個專案 →</small>ETF Income</a>
+    </nav>
     <script src="js/hero-orbit.js"></script>
     <script src="vendor/three.min.js"></script>
     <script src="js/hero-screens.js"></script>
